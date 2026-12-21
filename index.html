@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17304f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="四川八日">
+<title>冬戀九寨溝・雪國瓦屋山｜四川八日小書</title>
+<meta name="description" content="2027.01.08–01.15 九寨溝・牟尼溝・黃龍溪・樂山大佛・瓦屋山・峨眉山・成都，每個景點的重點與回飯店後可以逛哪裡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#17304f; --navy2:#24466e; --red:#c8413b; --bg:#eef3f8; --card:#fff;
+  --ink:#1c2b3d; --muted:#5b6b7e; --line:#d5dfea; --ice:#dbe7f2; --gold:#8a5a00;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;font-size:15px;overflow-x:hidden;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+
+.top{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:9px 16px;scrollbar-width:none;max-width:980px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--navy2);color:#dbe6f3;line-height:1.3;text-align:center}
+.chips a small{display:block;font-size:10px;font-weight:500;opacity:.8}
+.chips a.on{background:#fff;color:var(--navy)}
+
+.view{display:none;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.view.on{display:block}
+
+.hero{background:linear-gradient(160deg,#17304f 0%,#24466e 70%,#3a6a99 100%);color:#fff;padding:22px 0;position:relative;overflow:hidden}
+.hero .eyebrow{letter-spacing:.18em;font-size:11px;color:#9fb6d3;font-weight:500}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(24px,7vw,48px);line-height:1.15;margin:8px 0 10px}
+.hero p{color:#d6e2f0;margin:0 0 14px;font-size:14px}
+.hero svg{position:absolute;right:-20px;bottom:-6px;width:300px;opacity:.14}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--navy2);border-radius:999px;padding:4px 12px;font-size:12px}
+.pill.red{background:var(--red);font-weight:700}
+
+h2.sec{font-family:"Noto Serif TC",serif;font-size:21px;margin:24px 0 10px;color:var(--navy)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.box{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(23,48,79,.06);min-width:0}
+.box .lab{font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.box .big{font-weight:700;font-size:14px;line-height:1.35}
+.box .sm{font-size:11px;color:var(--muted);line-height:1.4;margin-top:2px}
+@media(max-width:560px){.info{grid-template-columns:1fr}}
+
+.ovlist{display:flex;flex-direction:column;gap:6px}
+.ovlist a{display:grid;grid-template-columns:54px 1fr 14px;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:9px 12px;text-decoration:none}
+.ovlist .dd{font-weight:700;color:var(--navy);font-size:14px;line-height:1.2}
+.ovlist .dd small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.ovlist .ss{font-size:13px;line-height:1.4}
+.ovlist .hh{font-size:11px;color:var(--muted)}
+.ovlist .ar{color:var(--muted)}
+
+table.ov{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+table.ov th,table.ov td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.ov th{background:var(--navy);color:#fff;font-weight:500;font-size:12px}
+table.ov td:first-child,table.ov td:nth-child(2){font-weight:700;white-space:nowrap;color:var(--navy)}
+.tscroll{overflow-x:auto;border-radius:12px}
+.note{font-size:12px;color:var(--muted);margin:6px 2px 0}
+
+/* day */
+.dayhead{padding:14px 0 6px}
+.daytag{color:var(--red);font-weight:700;letter-spacing:.1em;font-size:12px}
+.dayhead h2{font-family:"Noto Serif TC",serif;font-size:clamp(21px,5.6vw,32px);margin:2px 0 4px;color:var(--navy);line-height:1.25}
+.meals{font-size:12px;color:var(--muted);line-height:1.5}
+.meals span{margin-right:10px;display:inline-block}
+.meals b{color:var(--ink);font-weight:500}
+.stay{display:inline-block;margin-top:6px;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px}
+
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:10px 0 2px;font-size:12.5px}
+.route span{background:#fff;border-radius:999px;padding:3px 10px;border:1px solid var(--line);font-weight:500}
+.route i{font-style:normal;color:var(--muted)}
+
+.sub{font-family:"Noto Serif TC",serif;font-size:17px;color:var(--navy);margin:20px 0 8px;display:flex;align-items:center;gap:6px}
+.sub small{font-family:"Noto Sans TC",sans-serif;font-size:11.5px;color:var(--muted);font-weight:400}
+
+.spots{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.spots.two{grid-template-columns:1fr 1fr}}
+.spot{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(23,48,79,.07)}
+.spot .hd{padding:11px 14px;color:#fff;display:flex;gap:10px;align-items:center;background:linear-gradient(120deg,var(--c1,#24466e),var(--c2,#3a6a99))}
+.spot .em{font-size:28px;line-height:1}
+.spot .hd b{font-family:"Noto Serif TC",serif;font-size:17px;display:block;line-height:1.25}
+.spot .hd small{font-size:11.5px;opacity:.88}
+.spot .bd{padding:11px 14px 13px}
+.spot p{margin:0 0 8px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:54px 1fr;gap:3px 8px;font-size:13px;margin:0}
+.kv dt{font-weight:700;color:var(--navy);font-size:12px;padding-top:1px}
+.kv dd{margin:0}
+.kv dd .warn,.warn{color:var(--red);font-weight:700}
+.lnk{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lnk a{font-size:12px;font-weight:700;text-decoration:none;color:var(--navy);background:var(--ice);border-radius:8px;padding:4px 10px}
+
+.banner{background:#fff3e0;border-left:4px solid #e08a00;border-radius:10px;padding:9px 12px;margin:12px 0 0;font-size:13px}
+.banner b{color:#9a5b00}
+
+/* after hotel */
+.night{background:#1b2a44;color:#e8eef7;border-radius:16px;padding:14px;margin-top:6px}
+.night .nh{font-size:12px;color:#aebfd8;margin-bottom:8px}
+.night .nh b{color:#fff}
+.pick{display:grid;grid-template-columns:34px 1fr;gap:2px 10px;padding:9px 0;border-top:1px dashed #3a4c6c;text-decoration:none;color:inherit}
+.pick:first-of-type{border-top:0}
+.pick .ic{font-size:22px;grid-row:span 2;text-align:center}
+.pick b{font-size:14px;color:#fff}
+.pick b em{font-style:normal;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:6px;background:#3b5a86;color:#dbe8fa}
+.pick b em.near{background:#2f7a50;color:#dff5e7}
+.pick b em.far{background:#8a5a1d;color:#ffe9c7}
+.pick small{font-size:12px;color:#c3d0e4;line-height:1.5}
+.pick .go{color:#ffd37a;font-weight:700}
+.night .rest{font-size:13px;line-height:1.6}
+
+.tipbox{background:#fff;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px}
+.tipbox b{color:var(--navy)}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
+.pn a{flex:1;text-align:center;text-decoration:none;background:#fff;border-radius:12px;padding:10px;font-weight:700;color:var(--navy);font-size:13px;box-shadow:0 2px 8px rgba(23,48,79,.06)}
+
+.grid2{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.tip{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 2px 8px rgba(23,48,79,.06)}
+.tip h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
+.tip p{margin:0 0 6px;font-size:13px}
+.tip ul{margin:0;padding-left:18px;font-size:13px}
+footer{margin:26px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="top"><nav class="chips" id="chips"></nav></div>
+
+<div class="view" id="overview">
+  <header class="hero">
+    <svg viewBox="0 0 300 120" fill="#fff"><path d="M0 120L50 50l25 30 40-60 45 70 30-30 40 50 30-40 40 50z"/></svg>
+    <div class="wrap">
+      <div class="eyebrow">WINTER TRAVEL BOOKLET · 2027.01.08 – 01.15</div>
+      <h1>冬戀九寨溝<br>雪國瓦屋山・四川八日</h1>
+      <p>牟尼溝瀑布・船遊樂山大佛・黃龍溪古鎮。整趟是團體行程、白天沒有自由活動，所以這本小書只做兩件事：每個景點看什麼、拍什麼；以及回到飯店後，哪裡還能再逛。</p>
+      <div class="pills"><span class="pill red">團號 AH270108CTU8A</span><span class="pill">四川航空 3U8392 / 3U8391</span><span class="pill">川航</span></div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="info">
+      <div class="box"><div class="lab">集合</div><div class="big">01/08 16:35</div><div class="sm">松山機場第一航廈 1、2 號櫃台（四川航空）</div></div>
+      <div class="box"><div class="lab">去程 3U8392</div><div class="big">19:05 → 22:50</div><div class="sm">松山 → 成都雙流</div></div>
+      <div class="box"><div class="lab">回程 3U8391</div><div class="big">01/15 14:30 → 17:45</div><div class="sm">成都雙流 → 松山</div></div>
+    </div>
+    <div class="banner"><b>⚠️ 出發前先確認</b>　有效護照（回國日起 6 個月以上）＋有效臺胞證；行動電源一定要有 <b>CCC</b> 標誌，沒有的在大陸安檢會被沒收。</div>
+
+    <h2 class="sec">八日行程</h2>
+    <div class="ovlist" id="ovlist"></div>
+
+    <h2 class="sec">八晚住宿</h2>
+    <div class="tscroll"><table class="ov" id="hotels"></table></div>
+    <p class="note">酒店電話為對外公開的總機。看地圖請用高德或百度，Google 地圖在大陸不穩，下方的「高德」按鈕會直接搜尋景點。</p>
+  </div>
+</div>
+
+<div id="days"></div>
+
+<div class="view" id="tips"><div class="wrap">
+  <h2 class="sec">🏔️ 高原與冬季</h2>
+  <div class="grid2">
+    <div class="tip"><h3>高海拔（九寨溝一帶 2,000–3,500m）</h3>
+      <ul><li>到的前兩天動作放慢、不要劇烈運動、少喝酒、不要洗太燙的澡。</li><li>多吃蔬果、多喝水；平常有服藥的人把藥帶足。</li><li>頭痛、噁心、胸悶先停下來休息，嚴重就告訴領隊。</li></ul></div>
+    <div class="tip"><h3>穿搭（洋蔥式）</h3>
+      <ul><li>九寨溝、牟尼溝、瓦屋山冬天多在 0℃ 以下；成都、峨眉山平地是濕冷。</li><li>發熱衣＋毛衣＋防風羽絨外套；手套、毛帽、圍巾。</li><li>防滑鞋底（冰面、雪地）、暖暖包、墨鏡（雪地反光）、護唇膏、乳液、防曬。</li></ul></div>
+  </div>
+  <h2 class="sec">💴 錢與小費</h2>
+  <div class="grid2">
+    <div class="tip"><h3>費用</h3>
+      <ul><li>服務小費：NT$300／人／天（團費不含）。</li><li>房間、行李小費自付：行李一件約人民幣 5 元，進出酒店共兩次建議 10 元。</li><li>匯率約美金 1 ＝ 人民幣 7，酒店可兌換，不要跟路邊的人換。</li></ul></div>
+    <div class="tip"><h3>餐食（行程標示的標準）</h3>
+      <ul><li>午晚餐約人民幣 50–80 元／人，詳見每天的餐食欄。</li><li>每人每天贈送一瓶礦泉水；自來水不能直接喝。</li><li>特殊餐食（素食、不吃牛肉）要在出發前 5 個工作天告知。</li></ul></div>
+  </div>
+  <h2 class="sec">📱 手機與電力</h2>
+  <div class="grid2">
+    <div class="tip"><h3>上網</h3>
+      <ul><li>大陸封鎖 Google、LINE、Facebook、Instagram 等；漫遊或有 VPN 的 eSIM 才用得到，出發前先設定好。</li><li>地圖用高德、百度或 Apple 地圖；叫車用滴滴。</li><li>付款可事先在台灣把支付寶、微信支付設定好（要綁台灣的卡），現金也要帶一些。</li></ul></div>
+    <div class="tip"><h3>電話與插座</h3>
+      <ul><li>大陸打台灣：00＋886＋區碼（去 0）＋號碼；行動電話去掉開頭 0。</li><li>電壓 220V，插座兩孔圓形／扁型，建議帶轉接頭；中高檔酒店浴室有 110V 刮鬍刀插座。</li><li>時差：無，跟台灣同一時間。</li></ul></div>
+  </div>
+  <h2 class="sec">✈️ 搭機與行李</h2>
+  <div class="grid2">
+    <div class="tip"><h3>行李規定</h3>
+      <ul><li>託運 1 件 23kg、手提 1 件 8kg；回程買了很多東西，記得預留重量。</li><li>行動電源只能放隨身行李，每人最多 2 個，20,000mAh 以下，要有 CCC 標誌。</li><li>打火機不能帶上機（台灣出境可帶 1 枚、要隨身，防風式全面禁止）；充電式手電筒一律不能帶。</li></ul></div>
+    <div class="tip"><h3>買東西帶回台灣</h3>
+      <ul><li>臘肉、香腸、肉乾等肉製品不能帶入台灣，會被沒收並罰款。</li><li>新鮮水果不能入境。</li><li>火鍋底料、豆瓣醬放託運；隨身液體每瓶 100ml 以下。</li></ul></div>
+  </div>
+  <h2 class="sec">🧭 團體行程提醒</h2>
+  <div class="tip"><ul>
+    <li>行程順序以當天實際為準；景區、餐廳、酒店遇到維修、關閉、天氣、管制時，領隊會調整。</li>
+    <li>餐廳、休息站賣茶葉、字畫、土特產，屬大陸常態，不是指定購物站。</li>
+    <li>起飛前 3 小時到機場；回程 3U8391 14:30 起飛，11:30 前要在雙流機場。</li>
+    <li>落地臺胞證只限沒辦過或已過期的人，已有證卻忘記帶，被刁難甚至拒絕的可能性高，不要用。</li>
+    <li>不得談論政治話題；入境不能帶報紙、古董、新鮮水果。</li>
+  </ul></div>
+  <footer>簡易示意，景點文字整理自行程表與公開資料。距離、營業時間與冬季開放狀況可能變動，「回飯店後」的建議以當天實際狀況為準；團體行程晚間是否可以自行外出，請先問領隊，建議兩人以上結伴、不要太晚回飯店。</footer>
+</div></div>
+
+<script>
+const H=[
+ {c:'成都',n:'棠棣東方酒店',a:'四川成都雙流區黃甲街道周家庵路 1 號',t:'+86 28-85689999',q:'棠棣东方酒店 双流'},
+ {c:'九寨溝',n:'綠發希爾頓花園酒店',a:'九寨溝漳扎鎮 S301 省道郎寨村',t:'+86 837-7719777',q:'九寨沟绿发希尔顿花园酒店'},
+ {c:'綿陽',n:'高新智選假日酒店',a:'綿陽涪城區綿陽高新區綿興中路 209 號（東辰城市奧萊廣場）',t:'+86 816-7908888',q:'绵阳高新智选假日酒店'},
+ {c:'峨眉山',n:'恒邁酒店',a:'峨眉山名山路東段 75 號',t:'+86 833-6326666',q:'峨眉山恒迈酒店'},
+ {c:'成都',n:'保利皇冠假日酒店',a:'成都新都區蜀龍大道皇冠路 168 號',t:'+86 28-61798888',q:'成都保利皇冠假日酒店'}
+];
+const am=q=>'https://uri.amap.com/search?keyword='+encodeURIComponent(q);
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+const D=[
+{d:1,date:'01/08（五）',w:'五',title:'松山 → 成都，夜宿機場旁',short:'松山 → 成都雙流',
+ meals:['早｜自理','午｜自理','晚｜機上簡餐／點心'],hotel:0,
+ route:['松山機場','3U8392','成都雙流','棠棣東方酒店'],
+ spots:[
+  {em:'✈️',name:'松山機場集合',sub:'16:35・第一航廈 1、2 號櫃台（四川航空）',c:['#17304f','#3a6a99'],
+   desc:'19:05 起飛，22:50 抵達成都雙流，約 3 小時 45 分。團體機位不能選位，同行的人不一定坐一起。',
+   kv:[['帶什麼','護照＋臺胞證（一定要兩樣）、現金、轉接頭、CCC 行動電源'],['行李','託運 23kg、手提 8kg；行動電源與鋰電池只能放手提'],['提醒','起飛前 3 小時到；到成都先把手機上網、地圖、支付設定好']]}],
+ night:{label:'抵達已近午夜，今天不外出',rest:'22:50 落地加上領行李、搭車到飯店，實際入住大約午夜前後。今晚就是洗澡、補水、睡覺。\n\n建議睡前做三件事：①把明天早班要穿的保暖衣物拿出來放在上面 ②手機充滿電 ③喝水。明天從成都出發往九寨溝是長途車程，先睡飽。',
+  picks:[]}},
+
+{d:2,date:'01/09（六）',w:'六',title:'成都 → 江油李白紀念館 → 白馬藏寨 → 九寨溝',short:'李白紀念館・白馬藏寨（遠眺）',
+ meals:['早｜酒店早餐','午｜江油風味 RMB50','晚｜九寨風味 RMB60'],hotel:1,
+ route:['成都','綿九高速','江油','平武','九寨溝'],
+ spots:[
+  {em:'📜',name:'李白紀念館',sub:'江油・昌明河畔・仿唐園林',c:['#6b3a1f','#b3763a'],q:'江油李白纪念馆',
+   desc:'江油是李白少年時代生活的地方。園區是仿唐園林，亭台臨水、花木清幽，館內有李白生平、詩篇、碑刻與書畫。',
+   kv:[['看什麼','生平事蹟展陳、古碑石刻、名家書畫'],['必拍','臨水亭台、仿唐建築的飛簷'],['怎麼玩','不用趕，找一首最熟的李白詩，對著場景念一遍最有感覺'],['注意','今天是長途車程，下車走動時把握上洗手間的機會']]},
+  {em:'🏔️',name:'平武白馬藏寨（遠眺）',sub:'白馬藏族聚落・有「雲上民族」之稱',c:['#2e5a3c','#6a9a63'],q:'平武白马藏寨',
+   desc:'白馬藏族分佈在高山峽谷，周圍森林、雪山、溪流環繞。寨子多是木結構房屋、屋頂覆杉木板、石塊或夯土牆，寨中常有「嘎色」碉樓與祭祀台。行程是遠眺，不入寨。',
+   kv:[['看什麼','木結構房屋、碉樓、背後的雪山林海'],['必拍','遠景加雪山，用變焦鏡拍得到屋頂的層次'],['注意','遠眺為主，停留不長；公路沿線天冷，把手套拿在手上']]},
+  {em:'🚌',name:'沿途：綿九高速',sub:'成都到九寨溝要整天坐車',c:['#24466e','#5a85b3'],
+   desc:'今天大部分時間在車上。山路從平原慢慢進入岷山山區，海拔一路升高，到九寨溝已經是 2,000m 以上的高原。',
+   kv:[['備品','水、潤喉糖、零食、暈車藥、頸枕'],['高原','晚餐少油、不要喝酒，晚上不要洗太燙的澡'],['節奏','明天要走一整天的九寨溝，今晚早點睡']]}],
+ night:{label:'綠發希爾頓花園酒店・九寨溝漳扎鎮',rest:'酒店在漳扎鎮的 S301 省道郎寨村，位於九寨溝口一帶的度假區，第一晚到的時候天通常已黑。',
+  picks:[
+   {ic:'🛏️',name:'先在酒店休息、適應高海拔',tag:'首選',cls:'near',d:'第一晚不要硬排活動。到了先喝水、洗溫水澡、早睡；酒店有泳池、SPA、健身設施的話，開放時間與是否收費到櫃台確認，冬季不一定開放。'},
+   {ic:'🛍️',name:'酒店周邊走走',tag:'步行',cls:'near',d:'漳扎鎮的度假區有藏羌風格商店、餐廳與土特產店（犛牛肉乾、青稞酒、藏茶、手工藝品）。冬天很冷，到的晚的話逛 15–20 分鐘就好。',q:'九寨沟漳扎镇 特产'},
+   {ic:'💡',name:'明天要看的功課',tag:'預習',d:'明天走九寨溝。先看一下景區路線：沿環保車站點走，哪裡下車拍、哪裡坐車過。把充好電的手機與備用電池放在外套內袋，冷天電池掉電快。'}]}},
+
+{d:3,date:'01/10（日）',w:'日',title:'九寨溝景區（含環保車）',short:'樹正群海・五花海・諾日朗・長海・五彩池',
+ meals:['早｜酒店早餐','午｜景區自助餐 RMB60','晚｜藏式風味 RMB80'],hotel:1,
+ banner:['今天是整趟的重頭戲','九寨溝是世界自然遺產，環保車在景區內串聯各景點。冬季氣溫多在 0℃ 以下，水邊與步道常有冰雪，防滑鞋是必備。景區內各景點的開放與否，以當天公告為準。'],
+ route:['溝口','樹正溝','諾日朗','日則溝','則查窪溝'],
+ spots:[
+  {em:'💧',name:'樹正群海・盆景灘・火花海',sub:'樹正溝・剛進景區的一串彩色海子',c:['#0f6a7a','#2aa6a6'],q:'九寨沟 树正群海',
+   desc:'樹正群海是一串階梯式的湖泊，湖水由上而下漫過鈣華堤，湖面有樹影倒映。盆景灘像天然大盆景；火花海在清晨光線好時水面上有如燃燒的火花。',
+   kv:[['必拍','樹正群海的瀑布層次、盆景灘的淺水與樹叢'],['冬天看','結冰的湖緣、枯枝倒影，與一年其他季節完全不同的白藍配色'],['怎麼玩','這裡是景區入口，先把相機調好，後面更多景點']]},
+  {em:'🦏',name:'犀牛海・諾日朗瀑布',sub:'樹正溝與日則溝交會處',c:['#25507a','#5a8fc0'],q:'九寨沟 诺日朗瀑布',
+   desc:'犀牛海是一面平靜的大湖；諾日朗瀑布是中國最寬的瀑布之一，高約 20 多公尺、寬 300 公尺，也是景區的中心點，冬天瀑面容易結成冰簾。',
+   kv:[['必拍','諾日朗瀑布整面的正面全景'],['午餐','午餐在景區內的自助餐，約在這附近；冬天人少，座位通常不難找'],['注意','景區地勢高，上下坡慢慢走']]},
+  {em:'🪞',name:'鏡海・珍珠灘',sub:'日則溝・水面如鏡',c:['#3b4d8a','#7a8fd0'],q:'九寨沟 镜海',
+   desc:'鏡海無風時能倒映山林，是九寨溝最有名的倒影點之一；珍珠灘的水流過鈣華灘，沿路濺起水珠，下方還有珍珠灘瀑布。',
+   kv:[['必拍','早上無風時的鏡海；珍珠灘水花與木棧道'],['冬天看','鏡海邊緣會結冰，倒影加上雪山，是冬天限定的畫面'],['注意','木棧道濕滑，鞋底要防滑']]},
+  {em:'🦚',name:'五花海',sub:'日則溝・九寨溝最著名的海子',c:['#0d7d6c','#c9a227'],q:'九寨沟 五花海',
+   desc:'湖底的水草、倒木與鈣華沈積，加上不同角度的光線，讓湖水呈現綠、藍、黃交疊的多種顏色，被稱為「九寨溝一絕」。',
+   kv:[['必拍','從上方觀景台往下拍整片湖'],['怎麼玩','不用急，這裡值得多待一會兒，色彩會隨光線變'],['注意','觀景台人多，注意保暖與腳下']]},
+  {em:'🌊',name:'長海・五彩池',sub:'則查窪溝・景區最高處',c:['#1a3d6b','#3d7fb8'],q:'九寨沟 长海',
+   desc:'長海是景區最大、海拔最高的湖，湖面開闊，背後是雪山，冬天常整面結冰；五彩池水小色豐，是則查窪溝最小卻最顏色多樣的一池。',
+   kv:[['必拍','長海的整面雪景、五彩池俯拍'],['注意','這裡是景區最高處，高原反應和寒冷都最明顯；冬季這兩處的開放與時間，以當天公告和領隊安排為準'],['備品','暖暖包、熱水瓶、巧克力等高熱量零食']]}],
+ night:{label:'綠發希爾頓花園酒店・第二晚',rest:'走了一整天，今晚以恢復體力為主。',
+  picks:[
+   {ic:'♨️',name:'泡腳、拉筋，不要泡太久熱水',tag:'首選',cls:'near',d:'走完九寨溝腳很酸。建議睡前用溫熱水泡腳 10–15 分鐘，貼痠痛貼布，高海拔不要泡太燙、太久。'},
+   {ic:'🎭',name:'九寨千古情',tag:'需車程',cls:'far',d:'漳扎鎮的大型實景演出，介紹九寨溝與藏羌歷史與傳說，節目一般在晚上場次。屬自費活動，是否安排、是否有票，要問領隊；冬季場次與時間不固定。',q:'九寨千古情'},
+   {ic:'🍢',name:'漳扎鎮的藏式燒烤與犛牛肉',tag:'車程',cls:'far',d:'晚餐已經是藏式風味了。如果還想吃，可以在酒店附近找小店買熱奶茶、酥油茶或犛牛肉乾，記得「肉類不能帶回台灣」，只在當地吃完。',q:'漳扎镇 美食'},
+   {ic:'🛍️',name:'酒店內／周邊買紀念品',tag:'步行',cls:'near',d:'藏族手工藝、藏茶、青稞餅乾。時間晚、天氣冷，在酒店樓下順路挑就好。'}]}},
+
+{d:4,date:'01/11（一）',w:'一',title:'九寨溝 → 牟尼溝紮嘎瀑布 → 綿陽',short:'牟尼溝風景區・紮嘎瀑布',
+ meals:['早｜酒店早餐','午｜景區餐廳 RMB50','晚｜綿陽風味 RMB60'],hotel:2,
+ route:['九寨溝','松潘','牟尼溝','綿九高速','綿陽'],
+ spots:[
+  {em:'🧊',name:'牟尼溝・紮嘎瀑布',sub:'松潘縣・號稱「中華第一鈣華瀑布」',c:['#1f5b7a','#7fc3d9'],q:'牟尼沟 扎嘎瀑布',
+   desc:'紮嘎瀑布高約 104 公尺、寬約 35 公尺，一瀉三階，整面瀑布是鈣華體，所以說它既是「液體瀑布」又是「固體瀑布」。冬天瀑面掛上冰簾，是今天最值得拍的畫面。第一階中間還有水簾溶洞，廳內鐘乳石遍布。',
+   kv:[['看什麼','一瀉三階的瀑布、冰簾、水簾溶洞'],['必拍','瀑布全景加冰柱；近看水霧與冰晶'],['順路看','瀑布下游約 4 公里的溪谷有串珠狀的環形彩池，一池一瀑，是牟尼溝另一大特色'],['注意','瀑布一帶冰面多，穿防滑鞋；氣溫常在零下，海拔 2,800m 以上，動作放慢']]},
+  {em:'🚌',name:'沿途：綿九高速下山',sub:'下午長途車程到綿陽',c:['#24466e','#5a85b3'],
+   desc:'牟尼溝之後主要是下山、回到平原的車程，傍晚才到綿陽。',
+   kv:[['備品','零食、水、行動電源'],['節奏','晚上在綿陽只有一個晚上，抵達後的時間不多']]}],
+ night:{label:'高新智選假日酒店・綿陽高新區',rest:'酒店地址在綿興中路 209 號，標示為「東辰城市奧萊廣場」一帶，等於住在購物中心旁，今晚是整趟裡最好逛街的一晚，不用跑太遠。',
+  picks:[
+   {ic:'🛍️',name:'東辰城市奧萊廣場',tag:'步行',cls:'near',d:'酒店地址就在這個購物廣場旁，可以逛服飾、運動品牌，也有餐飲和超市。營業時間與店家以現場為準，晚上通常營業到 21–22 點。',q:'绵阳东辰城市奥莱广场'},
+   {ic:'🍜',name:'綿陽米粉（宵夜）',tag:'附近',cls:'near',d:'綿陽米粉是當地代表小吃，湯底以牛肉、豬骨熬製，米粉細滑。晚餐吃完還想吃一點，找一家小店吃一碗當宵夜，建議點小碗。',q:'绵阳米粉'},
+   {ic:'🌃',name:'涪江・越王樓夜景',tag:'需叫車',cls:'far',d:'越王樓是綿陽的地標建築，涪江岸邊夜景也不錯。距離酒店較遠，要搭車，而且天冷；體力還夠、有同伴才去，回程用滴滴叫車。',q:'绵阳越王楼'},
+   {ic:'🛒',name:'超市補貨',tag:'步行',cls:'near',d:'明天又是整天行程，買點水果（吃完，不能帶回台灣）、熱飲、堅果、暖暖包。'}]}},
+
+{d:5,date:'01/12（二）',w:'二',title:'綿陽 → 黃龍溪古鎮 → 船遊樂山大佛 → 峨眉山',short:'黃龍溪古鎮・船遊樂山大佛・樂山好吃街',
+ meals:['早｜酒店早餐','午｜古鎮風味 RMB50','晚｜甜皮鴨風味 RMB50'],hotel:3,
+ route:['綿陽','成都','黃龍溪','樂山','峨眉山'],
+ spots:[
+  {em:'🏮',name:'黃龍溪古鎮',sub:'成都雙流・文化交流考察',c:['#7a3b2e','#c97a4a'],q:'黄龙溪古镇',
+   desc:'古稱赤水，由「一湖兩河三寺七街九巷」組成，保存完好的明清民居與古戲台、金華庵、三縣衙門。這裡有火龍、船工號子、漂河燈、打更等民間習俗，是中國歷史文化名鎮、成都新十景之一。',
+   kv:[['看什麼','清代穿鬥式木結構老街、古戲台、府河畔'],['必拍','石板街、掛燈籠的老屋、河邊船影'],['必吃','古鎮風味午餐已含；街上的小吃（涼糕、糖油果子等）可挑一兩樣試吃'],['注意','這個點在行程上叫「文化交流考察」，會有導覽或展示，當成逛古鎮即可']]},
+  {em:'⛵',name:'船遊樂山大佛',sub:'凌雲山棲霞峰・彌勒坐像高 71 公尺',c:['#2c5a3a','#7fa86e'],q:'乐山大佛',
+   desc:'大佛依凌雲山臨江峭壁鑿成，是世界最高的石刻大佛，高 71 公尺。大佛身上有一套隱形的排水、隔濕、通風系統，才能千年不被風化侵蝕。坐船是從江上仰望全景，比站在腳下看清楚得多。',
+   kv:[['必拍','船上正面遠拍整尊大佛、兩岸青山'],['注意','<span class="warn">當天如果遊船停航，會改成登山近看大佛</span>，請見諒；江面風大，戴帽子手套'],['怎麼玩','船上時間有限，先找好站位，大佛出現前先把相機準備好']]},
+  {em:'🍗',name:'樂山好吃街（張公橋美食街）',sub:'不到 500 公尺長・180 多家店',c:['#a33a1f','#e0883a'],q:'乐山张公桥美食街',
+   desc:'「吃在四川，味在樂山」。這條街不到 500 公尺，兩旁有 180 多家店，缽缽雞、麻辣燙、蹺腳牛肉、甜皮鴨、油炸串串、西壩豆腐、燒烤、烤魚、豆腐腦、沐川老臘肉都有。',
+   kv:[['必吃','缽缽雞、蹺腳牛肉、甜皮鴨（晚餐也是甜皮鴨風味）、豆腐腦'],['怎麼吃','兩個人共點小份，每樣嘗一口；辣度用「微辣」起跳'],['注意','晚餐已含，這裡吃零食小吃就好；臘肉不能帶回台灣']]}],
+ night:{label:'恒邁酒店・峨眉山市',rest:'今天路程最長，抵達峨眉山時間不早。',
+  picks:[
+   {ic:'🛏️',name:'先休息，明天要上雪山',tag:'首選',cls:'near',d:'明天瓦屋山（海拔 2,830m）有雪、有纜車。今晚把手套、毛帽、墨鏡、防滑鞋整理好，把相機電池充滿。'},
+   {ic:'🛒',name:'酒店周邊小超市',tag:'步行',cls:'near',d:'買明天需要的水、熱飲、零食、暖暖包。冬天晚上峨眉山市區氣溫低，不用走太遠。',q:'峨眉山 恒迈酒店 超市'},
+   {ic:'🍵',name:'峨眉山茶（竹葉青）與茶館',tag:'市區',cls:'near',d:'峨眉山是四川名茶產地，「竹葉青」最有名。可以找一家茶館坐下喝一杯熱茶，順便看有沒有適合送禮的茶葉，價格比景區內合理，買前先看清楚規格。',q:'峨眉山市 茶馆'},
+   {ic:'🍲',name:'峨眉山市區夜宵',tag:'需叫車',cls:'far',d:'晚餐已經是甜皮鴨風味，如果真想再吃，建議找當地人多的小店吃熱湯麵、燒烤或豆腐腦，不要到太晚。',q:'峨眉山市 夜宵'}]}},
+
+{d:6,date:'01/13（三）',w:'三',title:'峨眉山 → 眉山瓦屋山（含雙程纜車）→ 峨眉山',short:'童話雪國・瓦屋山',
+ meals:['早｜酒店早餐','午｜景區餐廳 RMB50','晚｜峨嵋風味 RMB50'],hotel:3,
+ banner:['今天是整趟的雪國日','瓦屋山冬季雪期長、雪量大，最深積雪可達 2 公尺。到山頂的雙程纜車已含。把今天預留給雪景拍照，不用趕行程。'],
+ route:['峨眉山','洪雅','瓦屋山纜車','山頂雪原','原路回峨眉山'],
+ spots:[
+  {em:'🚠',name:'瓦屋山纜車',sub:'上山：從山下到山頂平台',c:['#17304f','#5a85b3'],q:'瓦屋山',
+   desc:'瓦屋山位於眉山市洪雅縣，距成都約 180 公里，山頂平台約 11 平方公里，最高海拔 2,830 公尺，是亞洲最大、世界第二大的桌山。英國植物學家威爾遜形容它是「雲靄之上一個巨大的諾亞方舟」。',
+   kv:[['怎麼玩','坐纜車看山下霧海，雲層上方的視野是今天的第一個驚喜'],['注意','山頂比山下冷很多，在纜車站先把外套、手套、毛帽穿好'],['備品','墨鏡（雪地反光強）、防滑鞋、暖暖包、保溫杯']]},
+  {em:'❄️',name:'山頂雪原・霧凇',sub:'約 15,000 畝的南國雪原',c:['#4a6a8f','#a9c6e0'],q:'瓦屋山 雪景',
+   desc:'山頂的冷杉林在冬天掛滿了霧凇、雪凇，形成林海雪原。這裡雪質好、黏度高，積雪期長達半年，素有「南國冰雪，瓦屋一絕」之稱。',
+   kv:[['必拍','冷杉林包著雪的樹形、霧凇的剪影、雪地上一個人的背影'],['怎麼拍','雪地曝光容易偏暗，手機把曝光調高一點；逆光拍霧凇最漂亮'],['玩雪','可以堆小雪人、打雪仗；穿防水的外層與手套'],['注意','雪深處不要離開步道，天色轉暗時準時回纜車站']]},
+  {em:'🧊',name:'冰瀑・冰柱',sub:'華西雨屏帶特有的冰雪景觀',c:['#2d6a8a','#8fd0e0'],q:'瓦屋山 冰瀑',
+   desc:'瓦屋山因為地處華西雨屏，冬天水流遇到零下的岩壁就凍結，山谷裡會有一條條冰柱，高大的冰瀑掛在崖壁上，在陽光下閃著光。',
+   kv:[['看什麼','崖壁冰瀑、冰柱、結冰的河溪'],['必拍','冰柱特寫：水珠在陽光下閃光的一瞬間'],['注意','冰上滑，不要靠近崖邊；腳步放慢']]}],
+ night:{label:'恒邁酒店・第二晚（同一間，不用整理行李）',rest:'今天在雪地玩了一天，晚上有時間，也不用打包行李。',
+  picks:[
+   {ic:'♨️',name:'泡腳＋泡熱水澡',tag:'首選',cls:'near',d:'雪地走了一整天，腳會冰、腿會痠。回房間先泡熱水，擦乾後貼痠痛貼布，濕掉的手套鞋襪拿去暖氣旁吹乾，明天還要穿。'},
+   {ic:'🖼️',name:'酒店周邊逛一逛',tag:'步行',cls:'near',d:'峨眉山市的主街有餐廳、茶館與小店。今天不用走遠，走一小圈、買熱飲回房間就好。',q:'峨眉山市 恒迈酒店'},
+   {ic:'🍵',name:'再補一次茶葉伴手禮',tag:'市區',cls:'near',d:'昨天看的茶館可以再比較一次。明天去報國寺、伏虎寺，山腳附近也有茶葉、峨眉山特產店，可以兩邊比價再買。'},
+   {ic:'📸',name:'整理雪地照片',tag:'休息',d:'挑出今天最好的 10 張，傳給家人；備份相簿，清出空間給明天的成都夜景。'}]}},
+
+{d:7,date:'01/14（四）',w:'四',title:'峨眉山 → 報國寺・伏虎寺 → 成都（寬窄巷子・春熙路・九眼橋）',short:'報國寺・伏虎寺・年畫中心・寬窄巷子・太古裡・九眼橋',
+ meals:['早｜酒店早餐','午｜嘉州風味 RMB50','晚｜火鍋風味 RMB80＋變臉秀'],hotel:4,
+ route:['峨眉山','報國寺','伏虎寺','年畫中心','成都','寬窄巷子','春熙路・太古裡','九眼橋'],
+ spots:[
+  {em:'🔔',name:'報國寺',sub:'峨眉山山腳・峨眉山第一大寺',c:['#6b3a1f','#b3763a'],q:'峨眉山报国寺',
+   desc:'報國寺是入山的門戶，也是遊峨眉山的起點。寺內建築古樸典雅、綠林環繞，山門上掛著康熙皇帝親筆的「報國寺」三個大字，還能看到峨眉十景中唯一的人文景觀「聖積晚鐘」。',
+   kv:[['看什麼','康熙御書匾額、聖積晚鐘、古樹與廟宇的線條'],['必拍','山門匾額、院落裡的古樹'],['注意','寺院內輕聲，穿著端莊；拍照依現場標示']]},
+  {em:'🐯',name:'伏虎寺（含電瓶車）',sub:'報國寺南約 1 公里・峨眉山規模最大的寺院',c:['#2c5a3a','#7fa86e'],q:'峨眉山伏虎寺',
+   desc:'藏身在森林裡的清幽尼庵。寺內最高處的殿堂供奉五百羅漢；華嚴塔亭裡有明代鑄造的紫銅華嚴塔，高 5.8 公尺、共 14 層，鑄有 4,700 多尊小佛像，塔身刻《華嚴經》，是中國銅塔之最。',
+   kv:[['看什麼','五百羅漢、華嚴銅塔'],['必拍','林間參道、銅塔上的細小佛像'],['注意','電瓶車已含；寺內安靜，台階多、穿好走的鞋']]},
+  {em:'🎨',name:'國家級年畫中心',sub:'峨眉山景區・毗鄰峨秀湖',c:['#a33a1f','#e0883a'],q:'峨眉山 年画中心',
+   desc:'展示年畫這種傳統民間藝術的起源與千年演變，並復原年畫專用手工紙的古法製作流程。也是青少年美育實踐基地，接待各地民間藝術團體交流。',
+   kv:[['看什麼','古法製紙工序、年畫展陳'],['怎麼玩','把它當作一場小型民俗博物館，帶著問題看製作過程'],['順路','附近的峨秀湖風景區、大佛禪院遠在視野內']]},
+  {em:'🏯',name:'寬窄巷子',sub:'成都青羊區・清朝古街區',c:['#5a3a1f','#a9743a'],q:'宽窄巷子',
+   desc:'由寬巷子、窄巷子、井巷子三條平行街組成，全是青磚黛瓦的仿古四合院，與大慈寺、文殊院並稱成都三大歷史文化名城保護街區。',
+   kv:[['必拍','青磚牆與老門樓、巷子裡的盆栽與茶桌'],['怎麼玩','三條巷子各走一遍，窄巷子最安靜，寬巷子店最多'],['注意','人多，注意隨身物品；店家價格比較高']]},
+  {em:'🐼',name:'春熙路步行街＋太古裡',sub:'成都最熱鬧的商圈',c:['#a02a3f','#d95a7a'],q:'春熙路 太古里',
+   desc:'春熙路被稱為百年金街，IFS 外牆上的「翻牆熊貓」是著名網紅打卡點；與春熙路相連的太古裡以開放式、低密度街區把現代商業和老街巷融在一起。',
+   kv:[['必拍','IFS 爬牆熊貓（要找到它的角度，常常有人排隊）'],['逛什麼','國際精品、潮牌、特色餐飲，也有熊貓周邊'],['注意','這裡是今天的重點逛街點，時間有限，先決定要買的東西']]},
+  {em:'🌉',name:'九眼橋夜景',sub:'錦江區・府河與南河交匯',c:['#1b2a44','#5a3a7a'],q:'九眼桥',
+   desc:'成都最有名的夜遊地標，江面波光、廊橋金燈、岸邊霓虹高樓、遊船彩燈、街邊酒吧燈光交織，一半千年古建、一半都市煙火。不遠處還有合江亭、愛心斑馬線。',
+   kv:[['必拍','橋上燈光、江面倒影、愛心斑馬線'],['怎麼玩','晚餐是火鍋風味＋變臉秀，結束後再來這裡拍夜景'],['注意','江邊冷、風大，外套拉好；拍完及時集合']]}],
+ night:{label:'保利皇冠假日酒店・成都新都區（回台前最後一晚）',rest:'今天行程滿，晚餐是火鍋加變臉秀，再逛九眼橋後回到酒店會很晚。回程班機 14:30 起飛，明早要早出發，所以今晚的重點就是打包與伴手禮。',
+  picks:[
+   {ic:'🧳',name:'打包整理（託運 23kg）',tag:'必做',cls:'near',d:'手提 8kg、託運 23kg。液體（醬料、茶油）放託運，行動電源與電池放隨身。肉製品（臘肉、香腸）不能帶回台灣，不要買。'},
+   {ic:'🛍️',name:'補買伴手禮',tag:'看時間',d:'春熙路、太古裡的店晚上通常營業到 22 點前後，但你到飯店已經晚。如果白天逛的時候沒買，可以在酒店樓下或附近超市補：成都熊貓周邊、竹葉青茶、花椒、火鍋底料、郫縣豆瓣醬、成都特色餅乾糕點。'},
+   {ic:'🌳',name:'新都一帶（桂湖・寶光寺）',tag:'需車程',cls:'far',d:'酒店在新都區。新都有桂湖公園與寶光寺等歷史景點，但晚上通常已關門，今天晚上不適合排進去；有機會想去，建議回程不排，下次再來。',q:'新都 桂湖'},
+   {ic:'🛁',name:'泡澡、補水、早睡',tag:'首選',cls:'near',d:'皇冠假日酒店是整趟的最後一晚，好好放鬆。明早早餐後出發，預留去機場的時間。'}]}},
+
+{d:8,date:'01/15（五）',w:'五',title:'成都 → 臺北松山',short:'3U8391・14:30 起飛',
+ meals:['早｜酒店早餐','午｜機上簡餐／點心','晚｜自理'],hotel:null,
+ route:['保利皇冠假日酒店','成都雙流機場','3U8391','松山機場'],
+ spots:[
+  {em:'🛫',name:'返台・成都雙流機場',sub:'14:30 起飛，17:45 抵達松山',c:['#17304f','#3a6a99'],
+   desc:'早餐後整理行囊前往機場。起飛前 3 小時（11:30 前）要抵達機場辦理登機。團體機位不能選位。',
+   kv:[['提醒','酒店在成都新都區、機場在雙流區，兩地跨城區，車程以領隊安排為準'],['最後購物','機場店價格偏貴，伴手禮盡量前一天買好'],['行李','託運 23kg、手提 8kg；行動電源不能託運'],['入境','臺胞證記得收好、護照放口袋；回台灣通關']]}],
+ night:null}
+];
+
+const $=s=>document.querySelector(s);
+function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* chips */
+const chips=$('#chips');
+chips.innerHTML='<a href="#overview" data-v="overview">總覽</a>'+D.map(d=>`<a href="#d${d.d}" data-v="d${d.d}">D${d.d}<small>${d.date.slice(0,5)}</small></a>`).join('')+'<a href="#tips" data-v="tips">須知</a>';
+
+/* overview */
+$('#ovlist').innerHTML=D.map(d=>`<a href="#d${d.d}"><div class="dd">D${d.d}<small>${d.date}</small></div><div><div class="ss">${e(d.title)}</div><div class="hh">${e(d.short)}${d.hotel==null?'':'｜宿 '+H[d.hotel].n}</div></div><span class="ar">›</span></a>`).join('');
+const hrows=[[1,'01/08',0],[2,'01/09',1],[3,'01/10',1],[4,'01/11',2],[5,'01/12',3],[6,'01/13',3],[7,'01/14',4]];
+$('#hotels').innerHTML='<tr><th>晚</th><th>城市</th><th>酒店</th><th>電話</th></tr>'+hrows.map(r=>{const h=H[r[2]];return `<tr><td>${r[1]}</td><td>${h.c}</td><td>${h.n}<div class="note" style="margin:0">${h.a}</div></td><td style="white-space:nowrap">${h.t}</td></tr>`}).join('')+'<tr><td>01/15</td><td>台北</td><td>溫暖的家</td><td></td></tr>';
+
+/* days */
+function pick(p){
+  const link=p.q?am(p.q):null;
+  const tag=p.tag?`<em class="${p.cls||''}">${p.tag}</em>`:'';
+  const inner=`<div class="ic">${p.ic}</div><b>${p.name}${tag}</b><small>${p.d}${link?` <span class="go">高德 ↗</span>`:''}</small>`;
+  return link?`<a class="pick" href="${link}" target="_blank" rel="noopener">${inner}</a>`:`<div class="pick">${inner}</div>`;
+}
+$('#days').innerHTML=D.map((d,i)=>{
+  const pv=i>0?`<a href="#d${d.d-1}">‹ D${d.d-1}</a>`:`<a href="#overview">‹ 總覽</a>`;
+  const nx=i<D.length-1?`<a href="#d${d.d+1}">D${d.d+1} ›</a>`:`<a href="#tips">須知 ›</a>`;
+  const hot=d.hotel==null?'':`<span class="stay">🏨 ${H[d.hotel].n}・${H[d.hotel].c}</span>`;
+  const sp=d.spots.map(s=>`<div class="spot" style="--c1:${s.c[0]};--c2:${s.c[1]}"><div class="hd"><span class="em">${s.em}</span><div><b>${s.name}</b><small>${s.sub}</small></div></div><div class="bd"><p>${s.desc}</p><dl class="kv">${s.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>${s.q?`<div class="lnk"><a href="${am(s.q)}" target="_blank" rel="noopener">高德 ↗</a><a href="${gm(s.q)}" target="_blank" rel="noopener">Google ↗</a></div>`:''}</div></div>`).join('');
+  let night='';
+  if(d.night){
+    const pk=d.night.picks.map(pick).join('');
+    const rest=d.night.rest?`<div class="rest">${e(d.night.rest).replace(/\n/g,'<br>')}</div>`:'';
+    night=`<div class="sub">🌙 回飯店後 <small>${d.night.label}</small></div><div class="night">${rest}${pk?`<div style="margin-top:6px">${pk}</div>`:''}</div>`;
+  }
+  return `<div class="view" id="d${d.d}"><div class="wrap">
+   <div class="dayhead"><div class="daytag">DAY ${d.d}・${d.date}</div><h2>${d.title}</h2>
+   <div class="meals">${d.meals.map(m=>{const x=m.split('｜');return `<span>${x[0]}｜<b>${x[1]}</b></span>`}).join('')}</div>${hot}</div>
+   <div class="route">${d.route.map(r=>`<span>${r}</span>`).join('<i>→</i>')}</div>
+   ${d.banner?`<div class="banner"><b>${d.banner[0]}</b>　${d.banner[1]}</div>`:''}
+   <div class="sub">📍 景點重點</div>
+   <div class="spots ${d.spots.length>1?'two':''}">${sp}</div>
+   ${night}
+   <div class="pn">${pv}${nx}</div>
+  </div></div>`;
+}).join('');
+
+/* router */
+function go(){
+  const id=(location.hash||'#overview').slice(1);
+  const v=document.getElementById(id)&&document.getElementById(id).classList.contains('view')?id:'overview';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
+  document.querySelectorAll('.chips a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
