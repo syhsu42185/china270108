@@ -179,14 +179,15 @@ footer{margin:26px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 .lf-num.sq{border-radius:7px;background:#17304f}
 .lf-num.via{width:14px;height:14px;background:#7a8fd0;font-size:0}
 
-.poster{background:#fff;border-radius:14px;padding:8px 12px;border:1px solid var(--line)}
-.poster .pr{display:flex;align-items:center;gap:10px;padding:5px 0}
-.poster .pn2{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
-.poster .pn2.sq{border-radius:7px;background:var(--navy)}
-.poster .pn2.via{background:#8a9bb0;width:18px;height:18px;margin:0 4px;font-size:10px}
-.poster .pr b{font-size:14px;color:var(--navy)}
-.poster .pr a{color:inherit;text-decoration:none}
-.poster .pg{margin-left:12px;padding:0 0 0 20px;border-left:2px dashed #c3cfdd;font-size:11.5px;color:var(--muted);line-height:1.5;min-height:18px}
+.poster{background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 2px}
+.poster .pc{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:3px 10px 3px 4px;font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
+.poster .pc.h{background:var(--navy);color:#fff}
+.poster .pc.v{background:#e6ebf1;color:#5b6b7e;font-weight:500}
+.poster .pa{display:inline-flex;flex-direction:column;align-items:center;color:var(--muted);font-size:13px;line-height:1;padding:0 3px}
+.poster .pa small{font-size:10px;color:var(--red);font-weight:700;margin-bottom:1px}
+.poster .pn2{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+.poster .pn2.sq{border-radius:6px;background:#fff;color:var(--navy)}
+.poster .pn2.via{background:#8a9bb0;width:16px;height:16px;font-size:9px}
 .stopc{margin-top:12px}
 .hstop{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px}
 .hstop .pn2{flex:none;width:26px;height:26px;border-radius:7px;background:#fff;color:var(--navy);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
@@ -590,7 +591,8 @@ function nxtHTML(day,i){const m=MAPS[day],a=m.seq[i],b=m.seq[i+1];if(!b)return '
   return `<div class="nxt">➡️ 下一站：<b>${b[4]===1?'回酒店・':''}${bn}</b><span class="m">${legTx(day,i)}</span><div class="btns"><a class="btn g" href="${am(b[2])}" target="_blank" rel="noopener">高德找「${bn}」↗</a><a class="btn" href="${dirU(a[2],b[2])}" target="_blank" rel="noopener">Google 導航 ↗</a></div></div>`}
 function posterHTML(day){const m=MAPS[day];let n=0;
   const labs=m.seq.map(x=>x[4]===1?'宿':x[4]===2?'·':String(++n));
-  const rows=m.seq.map((x,i)=>`<div class="pr"><span class="pn2 ${x[4]===1?'sq':x[4]===2?'via':''}">${labs[i]}</span><b>${x[4]===2?'（回到諾日朗）':x[0].replace(/（.*/,'')}</b></div>${i<m.seq.length-1?`<div class="pg">↓ ${legTx(day,i).replace(/（.*/,'')}</div>`:''}`).join('');
+  const tm=i=>{const r=RT[m.seq[i][1]+'>'+m.seq[i+1][1]];return r?(r.min>=60?Math.floor(r.min/60)+'h'+(r.min%60?(r.min%60)+'m':''):r.min+'分'):''};
+  const rows=m.seq.map((x,i)=>`<span class="pc ${x[4]===1?'h':x[4]===2?'v':''}"><span class="pn2 ${x[4]===1?'sq':x[4]===2?'via':''}">${labs[i]}</span>${x[4]===2?'回諾日朗':x[0].replace(/（.*/,'').replace('綠發希爾頓花園酒店','酒店').replace('棠棣東方酒店','酒店').replace('高新智選假日酒店','酒店').replace('恒邁酒店','酒店').replace('保利公園皇冠假日酒店','酒店')}</span>${i<m.seq.length-1?`<span class="pa">${tm(i)?`<small>${tm(i)}</small>`:''}→</span>`:''}`).join('');
   const names=m.seq.filter(x=>x[4]!==2).map(x=>x[2]);
   const gl=chunks(names,9).map((c,i,all)=>`<a class="btn g" href="https://www.google.com/maps/dir/${c.map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">🧭 整天路線・Google${all.length>1?' 第 '+(i+1)+' 段':''} ↗</a>`).join('');
   return `<div class="sub">🗺️ 今日路線 <small>${n} 站・酒店出發、逛完回酒店</small></div><div class="poster">${rows}</div><div class="dmap" id="map-d${day}" style="margin-top:8px"></div><div class="mapnote">${m.note}　地圖 © OpenStreetMap contributors</div><div class="btns" style="margin-top:8px">${gl}</div>`}
@@ -607,7 +609,7 @@ function initMap(day){
     const lab=x[4]===1?'宿':String(++n);
     L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="lf-num ${x[4]===1?'sq':''}">${lab}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(map).bindPopup(`<b>${x[0]}</b><br><a target="_blank" rel="noopener" href="${gq(x[2])}">Google 地圖 ↗</a>`);
   });
-  map.fitBounds(L.latLngBounds(pts),{padding:[26,26],maxZoom:14});
+  map.fitBounds(L.latLngBounds(day===3?m.seq.filter(x=>x[4]!==1).map(x=>PT[x[1]]):pts),{padding:[26,26],maxZoom:14});
   setTimeout(()=>map.invalidateSize(),100);
 }
 /* days */
