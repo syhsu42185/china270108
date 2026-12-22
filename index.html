@@ -204,6 +204,14 @@ footer{margin:26px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 .poster.night{background:#22365a;border-color:#3a4c6c}.poster.night .pc{background:#2f4670;color:#fff}.poster.night .pc.h{background:#fff;color:#17304f}.poster.night .pn2.sq{background:#17304f;color:#fff}.poster.night .pa{color:#aebfd8;font-size:12px}
 .nxt.nt{background:#22365a;color:#e8eef7;margin-left:0;margin-top:8px}.nxt.nt b{color:#fff}.nxt.nt .m{color:#c3d0e4}
 .mo{margin-top:4px}.mo summary{cursor:pointer;font-size:12px;color:#9ecbff;font-weight:700}.mo small{display:block;margin-top:4px}.night .rest{margin-top:6px}
+.flg{margin-top:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;font-size:12px;color:#e8eef7}
+.flg b{color:#fff;font-size:13px}
+.flg table{width:100%;border-collapse:collapse;margin:6px 0}
+.flg th{width:64px;text-align:left;vertical-align:top;color:#ffd37a;font-weight:700;padding:2px 6px 2px 0}
+.flg td{padding:2px 0;line-height:1.5}
+.flg .fw{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+.flg .w.ok{color:#9be3b3}.flg .w.no{color:#ffb4a8}.flg .w.chk{color:#ffe0a3}
+.lt .flg{background:#f1f5fa;color:var(--ink)}.lt .flg b{color:var(--navy)}.lt .flg .w.ok{color:#1f7a43}.lt .flg .w.no{color:#b3402f}.lt .flg .w.chk{color:#9a5b00}
 .steps{margin-top:10px}
 .step{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:10px 0;border-top:1px dashed #3a4c6c}
 .step:first-child{border-top:0}
@@ -658,6 +666,15 @@ function initMap(day){
 }
 /* days */
 const gq=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const FLN='樓層與品牌我只查到新聞報導的片段，沒有官方樓層表；到現場以導覽牌、高德地圖「店鋪」或服務台為準。';
+const FLD={
+dc:{t:'東辰九宜城奧萊・樓層與店家',src:'來源：2018 年開業報導（商業地產媒體「winshang」兩篇），現在品牌可能已更換',rows:[['1F','中庭：小豬佩奇體驗館（約 300㎡）、娃娃機、捕魚遊樂'],['3F','Boom Park 萌寵動物主題公園（綿陽首家室內萌寵公園）'],['頂層','規劃中的「天空農場」（報導寫的是未來計畫，不確定開了沒）'],['樓層沒寫','德麥盛超市（生態超市）、金逸影城、倍斯特健身'],['樓層沒寫','服飾：A|X（綿陽首店）、拉夫勞倫（綿陽首店）、New Balance、FILA、Basic House、Mind Bridge、THE CLASS、JUCY JUDY、TEENIE WEENIE、ELAND、PLORY']],want:[['New Balance','ok','有，樓層沒查到'],['FILA','ok','有，樓層沒查到'],['超市（買水、零食）','ok','有德麥盛超市'],['Nike','no','報導沒提到'],['lululemon','no','報導沒提到'],['阿迪達斯・安踏・李寧','no','報導沒提到，不代表沒有'],['星巴克','no','報導沒提到']]},
+wm:{t:'沃美購物中心・樓層與店家',src:'來源：攜程只把它列為「綜合商場」（名山東路店）',rows:[['全部','我沒查到樓層表、品牌或超市資料（網路上沒有可靠的資料）']],want:[['補手套、暖暖包、保暖衣','chk','一般商場／超市通常有，現場找'],['運動、戶外品牌','chk','沒查到，現場看導覽牌'],['想看品牌更多的商場','chk','攜程景點頁另有「峨眉象城」，離沃美直線約 1.1 公里，也是商場；品牌樓層我沒查到']]},
+tg:{t:'太古里・店家位置（街區，沒有樓層表）',src:'來源：官方簡介／官網店頁／新聞，整理成你有興趣的店',rows:[['結構','開放式街區，約 30 棟 2–3 層建築，以巷子分區（快巷子＝國際品牌、慢巷子＝茶館餐廳精品）'],['Nike','中紗帽街 20 棟 1339A 號（跑步體驗店，Nike 官網）'],['方所書店','西里 M 層 M068–069'],['lululemon','2025/9 重新開幕，三層獨棟新形象店；門牌沒查到'],['泡泡瑪特・星巴克臻選','太古里店我沒查到可靠位置']],want:[['Nike','ok','有，中紗帽街'],['lululemon','ok','有（三層店），門牌用高德查'],['方所','ok','有，西里 M 層'],['泡泡瑪特','chk','沒查到'],['星巴克臻選','chk','只有 2014 年報導'],['HUMAN MADE・ADERERROR・Stüssy','no','沒查到是否在太古里']]}
+};
+const FLK={'東辰・九宜城城市奧萊':'dc','沃美購物中心（名山東路店）':'wm','怎麼進太古里':'tg'};
+function flHTML(n){const k=FLK[n];if(!k)return '';const f=FLD[k];
+  return `<div class="flg"><b>🏬 ${f.t}</b><table>${f.rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table><div class="fw">你有興趣的店：${f.want.map(w=>`<span class="w ${w[1]}">${w[1]==='ok'?'✅':w[1]==='no'?'❌':'❔'} ${w[0]}：${w[2]}</span>`).join('')}</div><small>${f.src||''}${f.src?'。':''}${FLN}</small></div>`}
 function pick(p,hq){
   const tag=p.tag?`<em class="${p.cls||''}">${p.tag}</em>`:'';
   const st=p.st?`<em class="${p.st}">${p.st==='ok'?'已查證':'出發前確認'}</em>`:'';
@@ -665,9 +682,9 @@ function pick(p,hq){
   const ad=(p.addr||p.hrs)?`<small class="ad">${p.addr?'📍 '+p.addr:''}${p.addr&&p.hrs?'　':''}${p.hrs?'🕒 '+p.hrs:''}</small>`:'';
   const wr=(hq&&p.q&&!p.nomap)?`<a class="btn g" href="${dirU(hq,p.q,p.cls==='far'?'driving':'walking')}" target="_blank" rel="noopener">${p.cls==='far'?'🚕 車行路線':'🚶 步行路線'} ↗</a>`:'';
   const bt=p.q?`<div class="btns">${wr}<a class="btn${wr?'':' g'}" href="${am(p.q)}" target="_blank" rel="noopener">📍 高德 ↗</a><a class="btn" href="${gq(p.q)}" target="_blank" rel="noopener">Google ↗</a></div>`:'';
-  if(hq){const more=(ad||p.d)?`<details class="mo"><summary>地址・營業時間・說明</summary>${ad}<small>${p.d}</small></details>`:'';
+  if(hq){const more=(ad||p.d)?`<details class="mo"><summary>地址・營業時間・說明</summary>${ad}<small>${p.d}</small>${flHTML(p.name)}</details>`:'';
     return `<div class="pick"><div class="ic">${p.ic}</div><b>${p.name}${tag}${st}</b>${how}${bt}${more}</div>`}
-  return `<div class="pick"><div class="ic">${p.ic}</div><b>${p.name}${tag}${st}</b>${how}${ad}<small>${p.d}</small>${bt}</div>`;
+  return `<div class="pick"><div class="ic">${p.ic}</div><b>${p.name}${tag}${st}</b>${how}${ad}<small>${p.d}</small>${flHTML(p.name)}${bt}</div>`;
 }
 function spotCard(d,s){
     const x=EX[s.name]||{},nn=numOf(d.d,s.name),cr=x.img&&CR[x.img];
@@ -701,7 +718,7 @@ $('#days').innerHTML=D.map((d,i)=>{
       const mapf=NIGHTS[d.d]?`<div class="nmapl" id="nmap-d${d.d}"></div><div class="mapnote" style="color:#aebfd8">紅線是步行、橘色是叫車。酒店與多數店家的座標沒查到，位置依地址和文字距離略估，以按鈕開的導航為準。地圖 © OpenStreetMap contributors</div>`:'';
       let prev={n:hn,q:hq};
       const steps=items.map((x,i)=>{const from=prev;prev={n:sn(x.p),q:x.p.q};
-        return `<div class="step"><div class="tm">${x.t}</div><div class="sb"><b><span class="pn2">${i+1}</span>${x.p.name}</b><small>${x.stay?'⏱ '+x.stay+'　':''}${x.tip||''}</small><small class="wk">${x.p.how||''}</small><div class="btns"><a class="btn g" href="${dirU(from.q,x.p.q,x.car?'driving':'walking')}" target="_blank" rel="noopener">${x.car?'🚕 車行':'🚶 步行'}路線 ↗</a><a class="btn" href="${am(x.p.q)}" target="_blank" rel="noopener">📍 高德 ↗</a><a class="btn" href="${gq(x.p.q)}" target="_blank" rel="noopener">Google ↗</a></div><details class="mo"><summary>地址・營業時間・說明</summary>${(x.p.addr||x.p.hrs)?`<small class="ad">${x.p.addr?'📍 '+x.p.addr:''}${x.p.addr&&x.p.hrs?'　':''}${x.p.hrs?'🕒 '+x.p.hrs:''}</small>`:''}<small>${x.p.d}</small></details></div></div>`}).join('');
+        return `<div class="step"><div class="tm">${x.t}</div><div class="sb"><b><span class="pn2">${i+1}</span>${x.p.name}</b><small>${x.stay?'⏱ '+x.stay+'　':''}${x.tip||''}</small><small class="wk">${x.p.how||''}</small><div class="btns"><a class="btn g" href="${dirU(from.q,x.p.q,x.car?'driving':'walking')}" target="_blank" rel="noopener">${x.car?'🚕 車行':'🚶 步行'}路線 ↗</a><a class="btn" href="${am(x.p.q)}" target="_blank" rel="noopener">📍 高德 ↗</a><a class="btn" href="${gq(x.p.q)}" target="_blank" rel="noopener">Google ↗</a></div><details class="mo"><summary>地址・營業時間・說明</summary>${(x.p.addr||x.p.hrs)?`<small class="ad">${x.p.addr?'📍 '+x.p.addr:''}${x.p.addr&&x.p.hrs?'　':''}${x.p.hrs?'🕒 '+x.p.hrs:''}</small>`:''}<small>${x.p.d}</small>${flHTML(x.p.name)}</details></div></div>`}).join('');
       const back=`<div class="step"><div class="tm">${PL.end}</div><div class="sb"><b>🏨 回酒店</b><small>${PL.endTip||'泡腳、整理東西、早點睡'}</small><div class="btns"><a class="btn g" href="${dirU(prev.q,hq,items.some(x=>x.car)?'driving':'walking')}" target="_blank" rel="noopener">${items.some(x=>x.car)?'🚕':'🚶'} 回酒店路線 ↗</a></div></div></div>`;
       const alt=d.night.picks.filter(x=>!used.has(x.name)&&x.q);
       const altH=alt.length?`<details class="mo alt"><summary>沒排進今晚的備選（${alt.length}）</summary>${alt.map(x=>pick(x,hq)).join('')}</details>`:'';
