@@ -203,6 +203,7 @@ footer{margin:26px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 .pmap{width:100%;height:260px;border:0;border-radius:10px;margin-top:8px;grid-column:1/-1}
 .poster.night{background:#22365a;border-color:#3a4c6c}.poster.night .pc{background:#2f4670;color:#fff}.poster.night .pc.h{background:#fff;color:#17304f}.poster.night .pn2.sq{background:#17304f;color:#fff}.poster.night .pa{color:#aebfd8;font-size:12px}
 .nxt.nt{background:#22365a;color:#e8eef7;margin-left:0;margin-top:8px}.nxt.nt b{color:#fff}.nxt.nt .m{color:#c3d0e4}
+.mo{margin-top:4px}.mo summary{cursor:pointer;font-size:12px;color:#9ecbff;font-weight:700}.mo small{display:block;margin-top:4px}.night .rest{margin-top:6px}
 .nightfrom{font-size:12.5px;color:#ffd37a;font-weight:700;margin:4px 0}
 .mapnote{font-size:11.5px;color:var(--muted);margin:4px 2px 0}
 </style>
@@ -646,9 +647,10 @@ function pick(p,hq){
   const st=p.st?`<em class="${p.st}">${p.st==='ok'?'已查證':'出發前確認'}</em>`:'';
   const how=p.how?`<small class="wk">${p.how}</small>`:'';
   const ad=(p.addr||p.hrs)?`<small class="ad">${p.addr?'📍 '+p.addr:''}${p.addr&&p.hrs?'　':''}${p.hrs?'🕒 '+p.hrs:''}</small>`:'';
-  const wr=(hq&&p.q&&!p.nomap)?`<a class="btn g" href="${dirU(hq,p.q,p.cls==='far'?'driving':'walking')}" target="_blank" rel="noopener">${p.cls==='far'?'🚕':'🚶'} 從酒店怎麼走 ↗</a>`:'';
-  const mb=p.q&&!p.nomap?`<button class="btn mapbtn" data-src="https://www.google.com/maps?q=${encodeURIComponent(p.q)}&z=16&output=embed">🗺️ 看這家店的位置</button>`:'';
-  const bt=p.q?`<div class="btns">${mb}${wr}<a class="btn${wr?'':' g'}" href="${am(p.q)}" target="_blank" rel="noopener">📍 高德地圖 ↗</a><a class="btn" href="${gq(p.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`:'';
+  const wr=(hq&&p.q&&!p.nomap)?`<a class="btn g" href="${dirU(hq,p.q,p.cls==='far'?'driving':'walking')}" target="_blank" rel="noopener">${p.cls==='far'?'🚕 車行路線':'🚶 步行路線'} ↗</a>`:'';
+  const bt=p.q?`<div class="btns">${wr}<a class="btn${wr?'':' g'}" href="${am(p.q)}" target="_blank" rel="noopener">📍 高德 ↗</a><a class="btn" href="${gq(p.q)}" target="_blank" rel="noopener">Google ↗</a></div>`:'';
+  if(hq){const more=(ad||p.d)?`<details class="mo"><summary>地址・營業時間・說明</summary>${ad}<small>${p.d}</small></details>`:'';
+    return `<div class="pick"><div class="ic">${p.ic}</div><b>${p.name}${tag}${st}</b>${how}${bt}${more}</div>`}
   return `<div class="pick"><div class="ic">${p.ic}</div><b>${p.name}${tag}${st}</b>${how}${ad}<small>${p.d}</small>${bt}</div>`;
 }
 function spotCard(d,s){
@@ -687,7 +689,7 @@ $('#days').innerHTML=D.map((d,i)=>{
     const mapf=NIGHTS[d.d]?`<div class="nmapl" id="nmap-d${d.d}"></div><div class="mapnote" style="color:#aebfd8">紅線是步行、橘色是要叫車。酒店與多數店家的座標沒查到，位置依地址和文字距離略估（越王樓、千古情、熊貓基地是地圖資料庫位置），以按鈕開的導航為準。地圖 © OpenStreetMap contributors</div>`:(hq?`<iframe class="nmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(hq)}&z=15&output=embed"></iframe>`:'');
     const pk=d.night.picks.map(x=>pick(x,hq)).join('');
     const allr=hq&&walk.length?`<a class="routebtn" href="https://www.google.com/maps/dir/${[hq,...walk.filter(x=>!here(x)).map(x=>x.q),hq].map(encodeURIComponent).join('/')}/data=!4m2!4m1!3e2" target="_blank" rel="noopener">🧭 整晚一條龍・Google 步行 ↗</a> <a class="routebtn" style="background:#fff" href="${gq('便利店 '+hq)}" target="_blank" rel="noopener">🏪 周邊便利店 ↗</a>`:'';
-    night=`<div class="sub">🌙 回飯店後 <small>${d.night.label}</small></div><div class="night">${rest}<div class="nightfrom">🚶 今晚路線：酒店出發、逛完走回酒店</div>${chips}${mapf}${allr}${legs}<div class="nightfrom" style="margin-top:12px">各店資料</div>${pk?`<div>${pk}</div>`:''}</div>`;
+    night=`<div class="sub">🌙 回飯店後 <small>${d.night.label}</small></div><div class="night">${rest?`<details class="mo rst"><summary>今晚怎麼逛（重點說明）</summary>${rest}</details>`:''}<div class="nightfrom">🚶 今晚路線：酒店出發、逛完走回酒店</div>${chips}${mapf}${allr}${pk?`<div style="margin-top:6px">${pk}</div>`:''}</div>`;
   }
   let shops='';
   if(d.shops){shops=`<div class="sub">🛍️ ${d.shops.title} <small>${d.shops.sub||''}</small></div><div class="lt">${d.shops.items.map(pick).join('')}</div>`}
