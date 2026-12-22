@@ -199,6 +199,8 @@ footer{margin:26px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 .nxt .btns{margin-top:5px}
 .mapbtn{border:0;cursor:pointer;font-family:inherit;background:#ffd37a!important}
 .pmap{width:100%;height:260px;border:0;border-radius:10px;margin-top:8px;grid-column:1/-1}
+.poster.night{background:#22365a;border-color:#3a4c6c}.poster.night .pc{background:#2f4670;color:#fff}.poster.night .pc.h{background:#fff;color:#17304f}.poster.night .pn2.sq{background:#17304f;color:#fff}.poster.night .pa{color:#aebfd8;font-size:12px}
+.nxt.nt{background:#22365a;color:#e8eef7;margin-left:0;margin-top:8px}.nxt.nt b{color:#fff}.nxt.nt .m{color:#c3d0e4}
 .nightfrom{font-size:12.5px;color:#ffd37a;font-weight:700;margin:4px 0}
 .mapnote{font-size:11.5px;color:var(--muted);margin:4px 2px 0}
 </style>
@@ -640,15 +642,22 @@ $('#days').innerHTML=D.map((d,i)=>{
   const sp=d.spots.map(x=>spotCard(d,x)).join('');
   let night='';
   if(d.night){
-    const pk=d.night.picks.map(x=>pick(x,d.night.hq)).join('');
     const rest=d.night.rest?`<div class="rest">${e(d.night.rest).replace(/\n/g,'<br>')}</div>`:'';
-    const hq=d.night.hq;
-    const stops=d.night.picks.filter(x=>x.q&&!x.nomap).map(x=>x.q);
-    const walk=d.night.picks.filter(x=>x.q&&!x.nomap&&x.cls!=='far');
-    const L_='ABCDEFGHIJ';
-    const map=hq?`<iframe class="nmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(hq)}&z=15&output=embed"></iframe>`:'';
-    const rt=hq&&stops.length?`<a class="routebtn" href="https://www.google.com/maps/dir/${[hq,...walk.map(x=>x.q)].map(encodeURIComponent).join('/')}/data=!4m2!4m1!3e2" target="_blank" rel="noopener">🗺️ 酒店→今晚店家串連・Google 步行路線 ↗</a> <a class="routebtn" style="background:#fff" href="${gq('便利店 '+hq)}" target="_blank" rel="noopener">🏪 周邊便利店 ↗</a>`:'';
-    night=`<div class="sub">🌙 回飯店後 <small>${d.night.label}</small></div><div class="night"><div class="nightfrom">🏨 起點：${H[d.hotel].n}　↓ 下面每一家都有從酒店走過去的路線</div>${rest}${map}${rt}${pk?`<div style="margin-top:8px">${pk}</div>`:''}</div>`;
+    const hq=d.night.hq,hn=H[d.hotel].n;
+    const ok=d.night.picks.filter(x=>x.q&&!x.nomap);
+    const walk=ok.filter(x=>x.cls!=='far'),far=ok.filter(x=>x.cls==='far');
+    const sn=x=>x.name.replace(/（.*/,'');
+    const here=x=>/在奧萊裡|同一/.test(x.how||'');
+    const chips=`<div class="poster night"><span class="pc h"><span class="pn2 sq">宿</span>${hn.replace(/酒店$/,'')}</span>${walk.map((x,i)=>`<span class="pa">🚶→</span><span class="pc"><span class="pn2">${i+1}</span>${sn(x)}</span>`).join('')}<span class="pa">🚶→</span><span class="pc h"><span class="pn2 sq">宿</span>回酒店</span></div>`;
+    let prev={n:hn,q:hq};
+    const legs=walk.map((x,i)=>{const from=prev;if(!here(x))prev={n:sn(x),q:x.q};
+      return `<div class="nxt nt"><b>${i===0?'🏨 酒店':here(x)?'同一處':from.n} → ${i+1} ${sn(x)}</b><span class="m">${x.how||''}</span><div class="btns"><a class="btn g" href="${dirU(from.q,x.q,'walking')}" target="_blank" rel="noopener">🚶 Google 步行路線 ↗</a><a class="btn" href="${am(x.q)}" target="_blank" rel="noopener">高德找「${sn(x)}」↗</a></div></div>`}).join('')
+     +(walk.length?`<div class="nxt nt"><b>${prev.n} → 🏨 回酒店</b><span class="m">逛完原路走回酒店</span><div class="btns"><a class="btn g" href="${dirU(prev.q,hq,'walking')}" target="_blank" rel="noopener">🚶 Google 步行路線 ↗</a><a class="btn" href="${am(hq)}" target="_blank" rel="noopener">高德找酒店 ↗</a></div></div>`:'')
+     +far.map(x=>`<div class="nxt nt" style="border-color:#8a5a1d"><b>🚕 另外叫車：酒店 → ${sn(x)}</b><span class="m">${x.how||''}</span><div class="btns"><a class="btn g" href="${dirU(hq,x.q,'driving')}" target="_blank" rel="noopener">Google 車行路線 ↗</a><a class="btn" href="${am(x.q)}" target="_blank" rel="noopener">高德找「${sn(x)}」↗</a></div></div>`).join('');
+    const mapf=hq?`<iframe class="nmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(hq)}&z=15&output=embed"></iframe>`:'';
+    const pk=d.night.picks.map(x=>pick(x,hq)).join('');
+    const allr=hq&&walk.length?`<a class="routebtn" href="https://www.google.com/maps/dir/${[hq,...walk.filter(x=>!here(x)).map(x=>x.q),hq].map(encodeURIComponent).join('/')}/data=!4m2!4m1!3e2" target="_blank" rel="noopener">🧭 整晚一條龍・Google 步行 ↗</a> <a class="routebtn" style="background:#fff" href="${gq('便利店 '+hq)}" target="_blank" rel="noopener">🏪 周邊便利店 ↗</a>`:'';
+    night=`<div class="sub">🌙 回飯店後 <small>${d.night.label}</small></div><div class="night">${rest}<div class="nightfrom">🚶 今晚路線：酒店出發、逛完走回酒店</div>${chips}${allr}${legs}<div class="nightfrom" style="margin-top:12px">酒店位置　<small style="font-weight:400;color:#c3d0e4">（Google 地圖紅點）</small></div>${mapf}<div class="nightfrom" style="margin-top:12px">各店資料</div>${pk?`<div>${pk}</div>`:''}</div>`;
   }
   let shops='';
   if(d.shops){shops=`<div class="sub">🛍️ ${d.shops.title} <small>${d.shops.sub||''}</small></div><div class="lt">${d.shops.items.map(pick).join('')}</div>`}
