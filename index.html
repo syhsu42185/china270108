@@ -178,6 +178,25 @@ footer{margin:26px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 .lf-num{width:26px;height:26px;border-radius:50%;background:#c8413b;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .lf-num.sq{border-radius:7px;background:#17304f}
 .lf-num.via{width:14px;height:14px;background:#7a8fd0;font-size:0}
+
+.poster{background:#fff;border-radius:14px;padding:8px 12px;border:1px solid var(--line)}
+.poster .pr{display:flex;align-items:center;gap:10px;padding:5px 0}
+.poster .pn2{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.poster .pn2.sq{border-radius:7px;background:var(--navy)}
+.poster .pn2.via{background:#8a9bb0;width:18px;height:18px;margin:0 4px;font-size:10px}
+.poster .pr b{font-size:14px;color:var(--navy)}
+.poster .pr a{color:inherit;text-decoration:none}
+.poster .pg{margin-left:12px;padding:0 0 0 20px;border-left:2px dashed #c3cfdd;font-size:11.5px;color:var(--muted);line-height:1.5;min-height:18px}
+.stopc{margin-top:12px}
+.hstop{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px}
+.hstop .pn2{flex:none;width:26px;height:26px;border-radius:7px;background:#fff;color:var(--navy);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.hstop b{font-size:14px}.hstop small{display:block;font-size:11.5px;color:#c3d0e4}
+.nxt{margin:6px 0 0 14px;padding:8px 12px;border-left:3px solid var(--red);background:#fff;border-radius:0 10px 10px 0;font-size:12.5px}
+.nxt b{color:var(--navy)}
+.nxt .m{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.nxt .btn{background:var(--ice)}.nxt .btn.g{background:#ffd37a}
+.nxt .btns{margin-top:5px}
+.nightfrom{font-size:12.5px;color:#ffd37a;font-weight:700;margin:4px 0}
 .mapnote{font-size:11.5px;color:var(--muted);margin:4px 2px 0}
 </style>
 </head>
@@ -545,7 +564,7 @@ const MAPS={
 8:{note:'酒店 → 雙流機場約 36 公里；起飛前 3 小時（11:30 前）要到機場。',seq:[['保利公園皇冠假日酒店','hotel7','成都保利公园皇冠假日酒店 熊猫基地店',null,1],['成都雙流機場','airport','成都双流国际机场','返台・成都雙流機場']]}
 };
 const hav=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-const dirU=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode=driving';
+const dirU=(a,b,md='driving')=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+md;
 function numOf(day,name){const m=MAPS[day];if(!m)return 0;let n=0;for(const x of m.seq){if(x[4])continue;n++;if(x[3]===name)return n}return 0}
 function chunks(a,n){const r=[];let i=0;while(i<a.length-1){r.push(a.slice(i,i+n));i+=n-1}return r}
 function mapHTML(day){
@@ -562,6 +581,19 @@ function mapHTML(day){
   const gl=chunks(names,9).map((c,i,all)=>`<a class="btn g" href="https://www.google.com/maps/dir/${c.map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">🧭 一條龍（Google 多點）${all.length>1?'第 '+(i+1)+' 段':''} ↗</a>`).join('');
   return `<div class="sub">🗺️ 一條龍路線 <small>酒店出發・逛完・回酒店</small></div><div class="dmap" id="map-d${day}"></div><div class="mapnote">${m.note}　地圖 © OpenStreetMap contributors</div><div class="btns" style="margin-top:8px">${gl}</div><div class="legs">${legs.join('')}</div>`;
 }
+
+function legTx(day,i){const m=MAPS[day],a=m.seq[i],b=m.seq[i+1],r=RT[a[1]+'>'+b[1]];
+  if(r)return `公路約 ${r.km} 公里・不塞車約 ${r.min>=60?Math.floor(r.min/60)+' 小時 '+(r.min%60)+' 分':r.min+' 分'}（估算，遊覽車、停留另加）`;
+  return `直線約 ${Math.round(hav(PT[a[1]],PT[b[1]])*10)/10} 公里（景區內搭環保車，非實際路線）`}
+function nxtHTML(day,i){const m=MAPS[day],a=m.seq[i],b=m.seq[i+1];if(!b)return '';
+  const bn=b[0].replace(/（.*/,'');
+  return `<div class="nxt">➡️ 下一站：<b>${b[4]===1?'回酒店・':''}${bn}</b><span class="m">${legTx(day,i)}</span><div class="btns"><a class="btn g" href="${am(b[2])}" target="_blank" rel="noopener">高德找「${bn}」↗</a><a class="btn" href="${dirU(a[2],b[2])}" target="_blank" rel="noopener">Google 導航 ↗</a></div></div>`}
+function posterHTML(day){const m=MAPS[day];let n=0;
+  const labs=m.seq.map(x=>x[4]===1?'宿':x[4]===2?'·':String(++n));
+  const rows=m.seq.map((x,i)=>`<div class="pr"><span class="pn2 ${x[4]===1?'sq':x[4]===2?'via':''}">${labs[i]}</span><b>${x[4]===2?'（回到諾日朗）':x[0].replace(/（.*/,'')}</b></div>${i<m.seq.length-1?`<div class="pg">↓ ${legTx(day,i).replace(/（.*/,'')}</div>`:''}`).join('');
+  const names=m.seq.filter(x=>x[4]!==2).map(x=>x[2]);
+  const gl=chunks(names,9).map((c,i,all)=>`<a class="btn g" href="https://www.google.com/maps/dir/${c.map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">🧭 整天路線・Google${all.length>1?' 第 '+(i+1)+' 段':''} ↗</a>`).join('');
+  return `<div class="sub">🗺️ 今日路線 <small>${n} 站・酒店出發、逛完回酒店</small></div><div class="poster">${rows}</div><div class="dmap" id="map-d${day}" style="margin-top:8px"></div><div class="mapnote">${m.note}　地圖 © OpenStreetMap contributors</div><div class="btns" style="margin-top:8px">${gl}</div>`}
 const MAPDONE={};
 function initMap(day){
   if(MAPDONE[day]||!window.L)return;const m=MAPS[day],el=document.getElementById('map-d'+day);if(!m||!el)return;MAPDONE[day]=1;
@@ -580,45 +612,59 @@ function initMap(day){
 }
 /* days */
 const gq=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-function pick(p){
+function pick(p,hq){
   const tag=p.tag?`<em class="${p.cls||''}">${p.tag}</em>`:'';
   const st=p.st?`<em class="${p.st}">${p.st==='ok'?'已查證':'出發前確認'}</em>`:'';
   const how=p.how?`<small class="wk">${p.how}</small>`:'';
   const ad=(p.addr||p.hrs)?`<small class="ad">${p.addr?'📍 '+p.addr:''}${p.addr&&p.hrs?'　':''}${p.hrs?'🕒 '+p.hrs:''}</small>`:'';
-  const bt=p.q?`<div class="btns"><a class="btn g" href="${am(p.q)}" target="_blank" rel="noopener">📍 高德地圖 ↗</a><a class="btn" href="${gq(p.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`:'';
+  const wr=(hq&&p.q&&!p.nomap)?`<a class="btn g" href="${dirU(hq,p.q,p.cls==='far'?'driving':'walking')}" target="_blank" rel="noopener">${p.cls==='far'?'🚕':'🚶'} 從酒店怎麼走 ↗</a>`:'';
+  const bt=p.q?`<div class="btns">${wr}<a class="btn${wr?'':' g'}" href="${am(p.q)}" target="_blank" rel="noopener">📍 高德地圖 ↗</a><a class="btn" href="${gq(p.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`:'';
   return `<div class="pick"><div class="ic">${p.ic}</div><b>${p.name}${tag}${st}</b>${how}${ad}<small>${p.d}</small>${bt}</div>`;
 }
-$('#days').innerHTML=D.map((d,i)=>{
-  const pv=i>0?`<a href="#d${d.d-1}">‹ D${d.d-1}</a>`:`<a href="#overview">‹ 總覽</a>`;
-  const nx=i<D.length-1?`<a href="#d${d.d+1}">D${d.d+1} ›</a>`:`<a href="#tips">須知 ›</a>`;
-  const hot=d.hotel==null?'':`<span class="stay">🏨 ${H[d.hotel].n}・${H[d.hotel].c}</span>`;
-  const sp=d.spots.map(s=>{
+function spotCard(d,s){
     const x=EX[s.name]||{},nn=numOf(d.d,s.name),cr=x.img&&CR[x.img];
     const head=x.img?`<div class="ph" style="background-image:url(img/${x.img}.jpg)" role="img" aria-label="${s.name}">${nn?`<span class="badge">${nn}</span>`:''}<div class="cap"><b>${s.name}</b><small>${s.sub}</small></div></div>`
       :`<div class="hd"><span class="em">${s.em}</span><div><b>${s.name}</b><small>${s.sub}</small></div>${nn?`<span class="badge" style="margin-left:auto">${nn}</span>`:''}</div>`;
     const crt=cr?`<div class="cr">📷 ${e(cr.author||'Wikimedia Commons')}・${cr.lic}・<a href="${cr.page}" target="_blank" rel="noopener">原圖頁</a></div>`:'';
     const vf=x.vf?`<div class="vf"><h4>✅ 查證（開放・時間・票價）</h4>${x.vf.map(v=>`<div class="r"><span class="t ${v[0]}">${v[0]==='ok'?'有來源':v[0]==='chk'?'待確認':'注意'}</span><span>${v[1]}<span class="s">來源：${v[3]?L1(v[3],v[2]):v[2]}</span></span></div>`).join('')}</div>`:'';
-    return `<div class="spot" style="--c1:${s.c[0]};--c2:${s.c[1]}">${head}${crt}<div class="bd"><p>${s.desc}</p><dl class="kv">${s.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>${vf}${s.q?`<div class="lnk"><a href="${am(s.q)}" target="_blank" rel="noopener">📍 高德地圖 ↗</a><a href="${gm(s.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`:''}</div></div>`}).join('');
+    return `<div class="spot" style="--c1:${s.c[0]};--c2:${s.c[1]}">${head}${crt}<div class="bd"><p>${s.desc}</p><dl class="kv">${s.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>${vf}${s.q?`<div class="lnk"><a href="${am(s.q)}" target="_blank" rel="noopener">📍 高德地圖 ↗</a><a href="${gm(s.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`:''}</div></div>`}
+$('#days').innerHTML=D.map((d,i)=>{
+  const pv=i>0?`<a href="#d${d.d-1}">‹ D${d.d-1}</a>`:`<a href="#overview">‹ 總覽</a>`;
+  const nx=i<D.length-1?`<a href="#d${d.d+1}">D${d.d+1} ›</a>`:`<a href="#tips">須知 ›</a>`;
+  const hot=d.hotel==null?'':`<span class="stay">🏨 ${H[d.hotel].n}・${H[d.hotel].c}</span>`;
+  const sp=d.spots.map(x=>spotCard(d,x)).join('');
   let night='';
   if(d.night){
-    const pk=d.night.picks.map(pick).join('');
+    const pk=d.night.picks.map(x=>pick(x,d.night.hq)).join('');
     const rest=d.night.rest?`<div class="rest">${e(d.night.rest).replace(/\n/g,'<br>')}</div>`:'';
     const hq=d.night.hq;
     const stops=d.night.picks.filter(x=>x.q&&!x.nomap).map(x=>x.q);
     const map=hq?`<iframe class="nmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(hq)}&z=15&output=embed"></iframe>`:'';
     const rt=hq&&stops.length?`<a class="routebtn" href="https://www.google.com/maps/dir/${[hq,...stops].map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">🗺️ 酒店＋今晚全部店家（Google 路線）↗</a> <a class="routebtn" style="background:#fff" href="${gq('便利店 '+hq)}" target="_blank" rel="noopener">🏪 周邊便利店 ↗</a>`:'';
-    night=`<div class="sub">🌙 回飯店後 <small>${d.night.label}</small></div><div class="night">${rest}${map}${rt}${pk?`<div style="margin-top:8px">${pk}</div>`:''}</div>`;
+    night=`<div class="sub">🌙 回飯店後 <small>${d.night.label}</small></div><div class="night"><div class="nightfrom">🏨 起點：${H[d.hotel].n}　↓ 下面每一家都有從酒店走過去的路線</div>${rest}${map}${rt}${pk?`<div style="margin-top:8px">${pk}</div>`:''}</div>`;
   }
   let shops='';
   if(d.shops){shops=`<div class="sub">🛍️ ${d.shops.title} <small>${d.shops.sub||''}</small></div><div class="lt">${d.shops.items.map(pick).join('')}</div>`}
+  const card=sname=>{const o=d.spots.find(x=>x.name===sname);return o?spotCard(d,o):''};
+  let body;
+  if(MAPS[d.d]){
+    const m=MAPS[d.d],used=new Set();
+    const items=m.seq.map((x,i)=>{
+      let h='';
+      if(x[4]===1){const hh=H[d.hotel!=null?d.hotel:0];const first=i===0;
+        h=`<div class="hstop"><span class="pn2">宿</span><div><b>${first?'🏨 從酒店出發':'🏨 回到酒店'}</b><small>${x[0]}</small></div></div>`}
+      else if(x[4]===2){h=`<div class="hstop" style="background:#5b6b7e"><span class="pn2">·</span><div><b>回到諾日朗</b><small>要去長海、五彩池（則查窪溝線），先回到諾日朗換車</small></div></div>`}
+      else{used.add(x[3]);h=card(x[3])}
+      return `<div class="stopc">${h}${nxtHTML(d.d,i)}</div>`}).join('');
+    const rest=d.spots.filter(x=>!used.has(x.name)).map(x=>spotCard(d,x)).join('');
+    body=`${posterHTML(d.d)}${d.banner?`<div class="banner"><b>${d.banner[0]}</b>　${d.banner[1]}</div>`:''}<div class="sub">📍 逐站重點 <small>依今天走的順序</small></div>${items}${rest?`<div class="sub">📌 其他景點</div><div class="spots">${rest}</div>`:''}`;
+  }else{
+    body=`<div class="route">${d.route.map(r=>`<span>${r}</span>`).join('<i>→</i>')}</div>${d.banner?`<div class="banner"><b>${d.banner[0]}</b>　${d.banner[1]}</div>`:''}<div class="sub">📍 景點重點</div><div class="spots ${d.spots.length>1?'two':''}">${sp}</div>`;
+  }
   return `<div class="view" id="d${d.d}"><div class="wrap">
    <div class="dayhead"><div class="daytag">DAY ${d.d}・${d.date}</div><h2>${d.title}</h2>
    <div class="meals">${d.meals.map(m=>{const x=m.split('｜');return `<span>${x[0]}｜<b>${x[1]}</b></span>`}).join('')}</div>${hot}</div>
-   <div class="route">${d.route.map(r=>`<span>${r}</span>`).join('<i>→</i>')}</div>
-   ${d.banner?`<div class="banner"><b>${d.banner[0]}</b>　${d.banner[1]}</div>`:''}
-   <div class="sub">📍 景點重點</div>
-   <div class="spots ${d.spots.length>1?'two':''}">${sp}</div>
-   ${mapHTML(d.d)}
+   ${body}
    ${shops}
    ${night}
    <div class="pn">${pv}${nx}</div>
