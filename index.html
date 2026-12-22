@@ -197,6 +197,8 @@ footer{margin:26px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 .nxt .m{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
 .nxt .btn{background:var(--ice)}.nxt .btn.g{background:#ffd37a}
 .nxt .btns{margin-top:5px}
+.mapbtn{border:0;cursor:pointer;font-family:inherit;background:#ffd37a!important}
+.pmap{width:100%;height:260px;border:0;border-radius:10px;margin-top:8px;grid-column:1/-1}
 .nightfrom{font-size:12.5px;color:#ffd37a;font-weight:700;margin:4px 0}
 .mapnote{font-size:11.5px;color:var(--muted);margin:4px 2px 0}
 </style>
@@ -620,7 +622,8 @@ function pick(p,hq){
   const how=p.how?`<small class="wk">${p.how}</small>`:'';
   const ad=(p.addr||p.hrs)?`<small class="ad">${p.addr?'📍 '+p.addr:''}${p.addr&&p.hrs?'　':''}${p.hrs?'🕒 '+p.hrs:''}</small>`:'';
   const wr=(hq&&p.q&&!p.nomap)?`<a class="btn g" href="${dirU(hq,p.q,p.cls==='far'?'driving':'walking')}" target="_blank" rel="noopener">${p.cls==='far'?'🚕':'🚶'} 從酒店怎麼走 ↗</a>`:'';
-  const bt=p.q?`<div class="btns">${wr}<a class="btn${wr?'':' g'}" href="${am(p.q)}" target="_blank" rel="noopener">📍 高德地圖 ↗</a><a class="btn" href="${gq(p.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`:'';
+  const mb=p.q&&!p.nomap?`<button class="btn mapbtn" data-src="${hq?`https://www.google.com/maps?saddr=${encodeURIComponent(hq)}&daddr=${encodeURIComponent(p.q)}&dirflg=${p.cls==='far'?'d':'w'}&output=embed`:`https://www.google.com/maps?q=${encodeURIComponent(p.q)}&output=embed`}">🗺️ 看地圖${hq?'（酒店→這裡）':''}</button>`:'';
+  const bt=p.q?`<div class="btns">${mb}${wr}<a class="btn${wr?'':' g'}" href="${am(p.q)}" target="_blank" rel="noopener">📍 高德地圖 ↗</a><a class="btn" href="${gq(p.q)}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>`:'';
   return `<div class="pick"><div class="ic">${p.ic}</div><b>${p.name}${tag}${st}</b>${how}${ad}<small>${p.d}</small>${bt}</div>`;
 }
 function spotCard(d,s){
@@ -683,6 +686,11 @@ function go(){
   const dm=/^d(\d)$/.exec(v);if(dm){initMap(+dm[1]);setTimeout(()=>{window.dispatchEvent(new Event('resize'))},50)}
 }
 $('#credits').innerHTML=Object.entries(CR).map(([k,c])=>`<div>${e(c.title.replace('File:',''))}｜${e(c.author||'')}｜${c.lic}｜<a href="${c.page}" target="_blank" rel="noopener">來源</a></div>`).join('');
+document.addEventListener('click',ev=>{const b=ev.target.closest('.mapbtn');if(!b)return;
+  const pk=b.closest('.pick'),ex=pk.querySelector('.pmap');
+  if(ex){ex.remove();b.textContent=b.textContent.replace('收起地圖','看地圖');return}
+  pk.insertAdjacentHTML('beforeend',`<iframe class="pmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${b.dataset.src}"></iframe>`);
+  b.textContent=b.textContent.replace('看地圖','收起地圖')});
 addEventListener('hashchange',go);
 window.addEventListener('load',go);go();
 </script>
